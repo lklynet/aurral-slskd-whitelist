@@ -3,10 +3,11 @@ const CHALLENGE = /whitelist|human|robot|verif|captcha|download/i;
 const QUOTED =
   /\b(?:type|say|keyword is)\s+(?:the\s+(?:key)?word\s+)?["“'‘>]\s*([^"“”'‘’<>]{1,48}?)\s*["”'’<]/i;
 const BARE = /\b(?:wor[dt]|keyword):\s*([\p{L}\p{N}]{1,32})\b/iu;
+const BRACKETED = /\bbrackets?\b[^[]{0,80}\[\s*([^\][]{1,48}?)\s*\]/i;
 
 export function challengeAnswer(message) {
   if (!CHALLENGE.test(message)) return null;
-  return (message.match(QUOTED) ?? message.match(BARE))?.[1] ?? null;
+  return (message.match(QUOTED) ?? message.match(BRACKETED) ?? message.match(BARE))?.[1] ?? null;
 }
 
 const incoming = (message) => message.direction === "In" || message.direction === 1;
