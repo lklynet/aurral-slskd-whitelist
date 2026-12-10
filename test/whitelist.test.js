@@ -14,6 +14,7 @@ test("reads the answer from each challenge format", () => {
     ["To prove you are a human downloading these files, say > please daddy give it to me < in this chat to be added to my whitelist.", "please daddy give it to me"],
     ['Human check for your requested album "Bonobo - Black Sands Remixed". Reply only with this word / Antworte nur mit diesem Wort: REMIXED. Send !challenge to request a new one.', "REMIXED"],
     ["Hi! To download from me, reply to this message with the word: sparrow. Then retry your download.", "sparrow"],
+    ["ProveIt: To prove you are a human downloading these files, please type the word between these brackets to be added to my whitelist: [ cohen ] (Do NOT type the brackets)", "cohen"],
   ];
   for (const [message, answer] of cases) assert.equal(challengeAnswer(message), answer, message);
 });
